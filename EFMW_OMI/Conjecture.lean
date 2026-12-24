@@ -4,7 +4,7 @@ namespace EFMW_OMI
 
 /-- A candidate domain on which the independently defined invariant,
     residual evaluator, and ablation protocol can be compared. -/
-structure ExperimentalModel (S R : Type) [Zero R] [BEq R] where
+structure ExperimentalModel (S R : Type) [Zero R] [DecidableEq R] where
   omi : OMIInvariant S
   residual : ResidualEvaluator S R
   ablation : AblationProtocol S R
@@ -12,13 +12,13 @@ structure ExperimentalModel (S R : Type) [Zero R] [BEq R] where
 
 /-- The intersection property is stated as a proposition, not an axiom.
     Its truth depends on the chosen operational definitions and evidence. -/
-def ZeroPointIntersection {S R : Type} [Zero R] [BEq R]
+def ZeroPointIntersection {S R : Type} [Zero R] [DecidableEq R]
     (model : ExperimentalModel S R) : Prop :=
   ∀ s, model.candidate s →
     OMIResidualIntersection model.omi model.residual s
 
 /-- A counterexample to the intersection property. -/
-def HasIntersectionCounterexample {S R : Type} [Zero R] [BEq R]
+def HasIntersectionCounterexample {S R : Type} [Zero R] [DecidableEq R]
     (model : ExperimentalModel S R) : Prop :=
   ∃ s, model.candidate s ∧
     ¬ OMIResidualIntersection model.omi model.residual s
