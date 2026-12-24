@@ -10,12 +10,12 @@ structure OMIInvariant (S : Type) where
 
 /-- Zero residual is a proposition over an independently supplied evaluator.
     Equality and the residual codomain are supplied by the concrete model. -/
-def IsZeroResidual {S R : Type} [Zero R] [BEq R]
+def IsZeroResidual {S R : Type} [Zero R] [DecidableEq R]
     (residual : ResidualEvaluator S R) (s : S) : Prop :=
   residual.evaluate s = Measurement.measured 0
 
 /-- The invariant and residual condition are separately testable predicates. -/
-def OMIResidualIntersection {S R : Type} [Zero R] [BEq R]
+def OMIResidualIntersection {S R : Type} [Zero R] [DecidableEq R]
     (omi : OMIInvariant S) (residual : ResidualEvaluator S R) (s : S) : Prop :=
   omi.holds s ∧ IsZeroResidual residual s
 
