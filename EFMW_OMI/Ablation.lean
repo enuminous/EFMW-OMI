@@ -19,11 +19,11 @@ structure AblationProtocol (S R : Type) where
 /-- A result counts as a measured zero only when the protocol returns
     an actual measured value equal to zero. Undefined and invalid outcomes
     remain distinct. -/
-def ReportsZero {R : Type} [Zero R] [BEq R]
+def ReportsZero {R : Type} [Zero R] [DecidableEq R]
     (result : Measurement R) : Prop :=
   result = Measurement.measured 0
 
-def ReportsNonzero {R : Type} [Zero R] [BEq R]
+def ReportsNonzero {R : Type} [Zero R] [DecidableEq R]
     (result : Measurement R) : Prop :=
   match result with
   | .measured value => value != 0
