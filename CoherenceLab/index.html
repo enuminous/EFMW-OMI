@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EFMW × OM-I — Coherence Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#141d31;--line:#2a3956;--ink:#edf3ff;--muted:#a9b8d0;--accent:#8bd5ca;--warn:#f4c779}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#1b2b48,var(--bg) 48%);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1100px;margin:auto;padding:42px 22px 80px}header{margin-bottom:28px}.eyebrow{color:var(--accent);letter-spacing:.14em;text-transform:uppercase;font-size:.76rem;font-weight:700}
+h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.05;margin:.4rem 0 1rem}h2{font-size:1.2rem;margin:0 0 12px}p{color:var(--muted)}.lede{max-width:760px;font-size:1.1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px;margin:22px 0}.panel{background:linear-gradient(145deg,#18243a,#111a2b);border:1px solid var(--line);border-radius:16px;padding:20px}
+.kicker{color:var(--accent);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em}.formula{font:1.2rem ui-monospace,monospace;color:#fff;padding:12px;background:#0b1425;border-radius:9px;overflow-wrap:anywhere}
+button{background:#233653;color:var(--ink);border:1px solid #496183;border-radius:9px;padding:10px 13px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#1e514f;border-color:var(--accent)}button:hover{border-color:var(--accent)}
+.controls{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}.result{padding:14px;border-radius:10px;background:#0b1425;border:1px solid var(--line);margin-top:12px}.status{font-weight:700;color:var(--warn)}.small{font-size:.88rem}.foot{border-top:1px solid var(--line);margin-top:30px;padding-top:18px}
+a{color:var(--accent)}code{color:#d6e6ff}
+</style>
+</head>
+<body><main>
+<header><div class="eyebrow">Research instrument · conceptual prototype</div>
+<h1>Coherence Lab</h1>
+<p class="lede">An exploratory interface for the proposed OM-I × EFMW Zero-Point Intersection Conjecture. Separate invariant presence, recursive structure, and independently evaluated residuals. Explore the four ablations without assuming the outcome.</p>
+</header>
+<section class="grid">
+<article class="panel"><div class="kicker">OM-I · invariant</div><h2>Parameter-free predicate</h2><div class="formula">I(s)</div><p>A predicate over states. Its formal definition must come from the canonical OM-I specification; parameter independence is not evidence that the predicate holds.</p></article>
+<article class="panel"><div class="kicker">EFMW · dynamics</div><h2>Recursive lattice</h2><div class="formula">Lₙ(s), T(s₁,s₂)</div><p>A recursive structure with transitions, observer inclusion, and audit obligations. Convergence and coherence remain open questions.</p></article>
+<article class="panel"><div class="kicker">Independent measurement</div><h2>Residual evaluator</h2><div class="formula">R(s) ∈ {0, ≠0, undefined, invalid}</div><p>The evaluator must be operationally independent of I(s). Missing data is not a zero result.</p></article>
+</section>
+<section class="panel">
+<div class="kicker">Ablation explorer</div><h2>Four-condition design</h2>
+<p>Select a condition, then record a hypothetical outcome. These controls illustrate the protocol; they do not run experiments or establish facts.</p>
+<div class="controls" id="conditions">
+<button data-condition="full" aria-pressed="true">Full system</button>
+<button data-condition="no-omi" aria-pressed="false">Without OM-I</button>
+<button data-condition="no-efmw" aria-pressed="false">Without EFMW</button>
+<button data-condition="neither" aria-pressed="false">Neither</button>
+</div>
+<div class="result" aria-live="polite">
+<div id="selected" class="kicker">Selected: Full system</div>
+<p id="description">OM-I invariant and EFMW recursive/audit structure are both present.</p>
+<h2>Record a measurement state</h2>
+<div class="controls" id="outcomes">
+<button data-outcome="zero" aria-pressed="false">Measured zero</button>
+<button data-outcome="nonzero" aria-pressed="false">Measured nonzero</button>
+<button data-outcome="undefined" aria-pressed="false">Undefined</button>
+<button data-outcome="invalid" aria-pressed="false">Invalid</button>
+</div>
+<div id="readout" class="status">No outcome recorded.</div>
+<p id="interpretation" class="small">Choose an outcome to see how it should be classified. No inference about the conjecture is made from a single condition.</p>
+</div>
+</section>
+<section class="grid">
+<article class="panel"><div class="kicker">Falsification</div><h2>Counterexample first</h2><p>A candidate state with independently verified admissibility and a failed intersection condition is a counterexample to the stated universal claim.</p></article>
+<article class="panel"><div class="kicker">Robustness</div><h2>Perturbation stability</h2><p>Predefine perturbations, tolerances, and evaluator uncertainty. Do not tune them after observing the desired outcome.</p></article>
+<article class="panel"><div class="kicker">Formal assurance</div><h2>Lean 4 boundary</h2><p>Lean can check definitions and deductions relative to assumptions. It cannot certify that an empirical evaluator measures the intended phenomenon.</p></article>
+</section>
+<section class="panel">
+<div class="kicker">Protocol checklist</div><h2>Before an experiment</h2>
+<ul>
+<li>Publish operational definitions for OM-I and EFMW.</li>
+<li>Specify an independent residual evaluator and calibration procedure.</li>
+<li>Define admissible states, parameter space, and observer treatment.</li>
+<li>Pre-register ablation controls and perturbation tests.</li>
+<li>Preserve undefined, invalid, and missing outcomes distinctly.</li>
+<li>Publish raw observations, analysis code, and reproducible artifacts.</li>
+</ul>
+</section>
+<div class="foot small"><p><strong>Epistemic status:</strong> conceptual research interface only. No experiment has been executed here; no numerical result, proof, or independent replication is claimed.</p><p><a href="https://github.com/enuminous/EFMW-OMI">Repository</a> · <a href="https://github.com/enuminous/papers/blob/main/OM-I-EFMW-Zero-Point-Intersection-Conjecture-2026-12-24.md">Conjecture paper</a></p></div>
+</main>
+<script>
+const labels={full:"Full system","no-omi":"Without OM-I","no-efmw":"Without EFMW",neither:"Neither"};
+const descriptions={full:"OM-I invariant and EFMW recursive/audit structure are both present.","no-omi":"The OM-I component is ablated; EFMW structure remains.","no-efmw":"The EFMW recursive/audit component is ablated; OM-I remains.","neither":"Both framework components are ablated; the independent measurement apparatus must still be specified."};
+const outcomeText={zero:["Measured zero","An actual zero value was returned. This is not, by itself, proof of the intersection conjecture."],nonzero:["Measured nonzero","A nonzero value was returned. Compare against the pre-registered tolerance and uncertainty model."],undefined:["Undefined","No value is available. This must not be recoded as zero."],invalid:["Invalid","The measurement failed its validity conditions. Preserve the reason and exclude it from zero/nonzero classification."]};
+let condition="full";
+document.querySelectorAll("[data-condition]").forEach(b=>b.addEventListener("click",()=>{condition=b.dataset.condition;document.querySelectorAll("[data-condition]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));document.getElementById("selected").textContent="Selected: "+labels[condition];document.getElementById("description").textContent=descriptions[condition];}));
+document.querySelectorAll("[data-outcome]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-outcome]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));const [name,meaning]=outcomeText[b.dataset.outcome];document.getElementById("readout").textContent=labels[condition]+" — "+name;document.getElementById("interpretation").textContent=meaning+" This is a conceptual entry, not an experimental observation.";}));
+</script></body></html>
